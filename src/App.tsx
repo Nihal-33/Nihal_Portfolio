@@ -44,7 +44,7 @@ function App() {
       {!loading && (
         <>
           <BackgroundVideo />
-          <main className="text-text min-h-screen selection:bg-surface selection:text-white relative z-0">
+          <main className="text-text min-h-screen selection:bg-surface selection:text-white relative z-10">
             <Navbar />
           
           <div className="flex flex-col gap-12 md:gap-24 overflow-hidden">

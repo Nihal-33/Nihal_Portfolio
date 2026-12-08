@@ -1,5 +1,6 @@
 import { socialLinks } from "../data/social";
 import { ArrowUpRight } from "lucide-react";
+import { BackgroundVideo } from "./BackgroundVideo";
 
 export function Footer() {
   const scrollTo = (href: string) => {
@@ -11,7 +12,13 @@ export function Footer() {
 
   return (
     <footer className="w-full bg-surface/50 backdrop-blur-md border-t border-stroke/50 py-12 px-4 md:px-8 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+      <BackgroundVideo
+        className="absolute inset-0 z-0"
+        overlayClassName="bg-black/60"
+        flipped
+        showBottomFade={false}
+      />
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 relative z-10">
         {/* Brand Info */}
         <div className="max-w-sm">
           <h3 className="font-instrument text-4xl mb-4">Nihal Jaiswal</h3>
@@ -59,7 +66,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto mt-16 pt-8 border-t border-stroke/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted/50">
+      <div className="max-w-6xl mx-auto mt-16 pt-8 border-t border-stroke/50 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted/50 relative z-10">
         <p>© 2026 Nihal Jaiswal. Built with code, curiosity and AI.</p>
         <p>Designed and Developed by Nihal Jaiswal</p>
       </div>
