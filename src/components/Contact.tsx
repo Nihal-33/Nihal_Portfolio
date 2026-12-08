@@ -16,48 +16,62 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
-    
-    try {
-      // 1. Save to Supabase if configured
-      if (supabase) {
-        const { error: supabaseError } = await supabase
-          .from('contact_messages')
-          .insert([
-            {
-              name: formData.name,
-              email: formData.email,
-              phone: formData.phone,
-              project_type: formData.projectType,
-              message: formData.message
-            }
-          ]);
 
-        if (supabaseError) throw supabaseError;
-      }
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      project_type: formData.projectType,
+      message: formData.message,
+    };
 
-      // 2. Send Push Notification via ntfy.sh
-      // We are using a unique topic name so only you receive these.
-      const topicName = "nihal_portfolio_contact_alerts_773";
-      
-      await fetch(`https://ntfy.sh/${topicName}`, {
-        method: 'POST',
-        body: `New message from: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\nProject Type: ${formData.projectType}\n\nMessage:\n${formData.message}`,
-        headers: {
-          'Title': 'New Portfolio Contact!',
-          'Priority': 'high',
-          'Tags': 'envelope,sparkles'
+    const saveToSupabase = async (): Promise<boolean> => {
+      if (!supabase) return false;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const { error } = await supabase.from("contact_messages").insert([payload]);
+          if (!error) return true;
+        } catch {
+          // Retry once on transient network/SSL errors (e.g. Cloudflare 526)
         }
-      });
+        if (attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 500));
+        }
+      }
+      return false;
+    };
 
+    const sendNotification = async (): Promise<boolean> => {
+      try {
+        const topicName = "nihal_portfolio_contact_alerts_773";
+        const res = await fetch(`https://ntfy.sh/${topicName}`, {
+          method: "POST",
+          body: `New message from: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || "N/A"}\nProject Type: ${formData.projectType}\n\nMessage:\n${formData.message}`,
+          headers: {
+            Title: "New Portfolio Contact!",
+            Priority: "high",
+            Tags: "envelope,sparkles",
+          },
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    };
+
+    const [savedToDb, sentPush] = await Promise.all([
+      saveToSupabase(),
+      sendNotification(),
+    ]);
+
+    if (savedToDb || sentPush) {
       setStatus("success");
       setFormData({ name: "", email: "", phone: "", projectType: "Website", message: "" });
-      
       setTimeout(() => {
         setStatus("idle");
       }, 3000);
-      
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } else {
+      console.error("Failed to deliver contact message via both Supabase and ntfy.sh");
       setStatus("error");
       setTimeout(() => setStatus("idle"), 3000);
     }
