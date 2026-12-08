@@ -13,13 +13,13 @@ export const certificates: Certificate[] = [
     title: "Prompt Engineering CodeSprint",
     issuer: "Vedam School of Technology",
     date: "2026",
-    link: "https://i.ibb.co/JFHCzRVN/Certificate-Nihal-jaiswal-Prompt-Engineering.png"
+    link: "/images/certificates/prompt-engineering.png"
   },
   {
     id: "cert-02",
     title: "GenAI Powered Data Analytics Job Simulation",
     issuer: "Tata",
     date: "2025",
-    link: "https://i.ibb.co/F4jZFwNW/tata.png"
+    link: "/images/certificates/tata.png"
   }
 ];
