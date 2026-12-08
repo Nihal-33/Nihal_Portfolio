@@ -74,9 +74,13 @@ export function Projects() {
                 ))}
               </div>
               
-              <a href={featuredProject.link || "#"} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm uppercase tracking-widest hover:text-white transition-colors group/btn">
-                Explore Project <ArrowUpRight size={16} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
-              </a>
+              {featuredProject.link && featuredProject.link !== "#" ? (
+                <a href={featuredProject.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm uppercase tracking-widest hover:text-white transition-colors group/btn">
+                  Explore Project <ArrowUpRight size={16} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                </a>
+              ) : (
+                <span className="text-xs uppercase tracking-widest text-muted">Concept • In Development</span>
+              )}
             </div>
             
             {/* Hover Effects */}
@@ -127,9 +131,13 @@ export function Projects() {
                   )}
                 </div>
 
-                <a href={project.link || "#"} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted group-hover:text-white transition-colors cursor-pointer relative z-40">
-                  View <ArrowUpRight size={14} className="opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />
-                </a>
+                {project.link && project.link !== "#" ? (
+                  <a href={project.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted group-hover:text-white transition-colors cursor-pointer relative z-40">
+                    View <ArrowUpRight size={14} className="opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />
+                  </a>
+                ) : (
+                  <span className="text-xs uppercase tracking-widest text-muted/70">Concept</span>
+                )}
               </div>
               
               <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/10 rounded-3xl transition-colors duration-500 pointer-events-none z-30" />

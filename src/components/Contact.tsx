@@ -18,20 +18,22 @@ export function Contact() {
     setStatus("submitting");
     
     try {
-      // 1. Save to Supabase
-      const { error: supabaseError } = await supabase
-        .from('contact_messages')
-        .insert([
-          { 
-            name: formData.name, 
-            email: formData.email, 
-            phone: formData.phone,
-            project_type: formData.projectType,
-            message: formData.message
-          }
-        ]);
+      // 1. Save to Supabase if configured
+      if (supabase) {
+        const { error: supabaseError } = await supabase
+          .from('contact_messages')
+          .insert([
+            {
+              name: formData.name,
+              email: formData.email,
+              phone: formData.phone,
+              project_type: formData.projectType,
+              message: formData.message
+            }
+          ]);
 
-      if (supabaseError) throw supabaseError;
+        if (supabaseError) throw supabaseError;
+      }
 
       // 2. Send Push Notification via ntfy.sh
       // We are using a unique topic name so only you receive these.

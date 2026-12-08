@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
 
-const DEFAULT_MUX_HLS =
-  "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-
 const VERTEX_SHADER_SOURCE = `
   attribute vec2 a_position;
   void main() {
@@ -203,8 +200,7 @@ export function BackgroundVideo({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
-  const videoSrc =
-    import.meta.env.VITE_BACKGROUND_VIDEO_URL?.trim() || DEFAULT_MUX_HLS;
+  const videoSrc = import.meta.env.VITE_BACKGROUND_VIDEO_URL?.trim();
 
   // WebGL cosmic vortex & starfield shader (serves as immediate visual & fallback if HLS stream fails)
   useEffect(() => {
@@ -445,18 +441,20 @@ export function BackgroundVideo({
           videoPlaying ? "opacity-0" : "opacity-100"
         }`}
       />
-      <video
-        ref={videoRef}
-        className={`absolute top-1/2 left-1/2 min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2 transition-opacity duration-700 ${
-          videoPlaying ? "opacity-95" : "opacity-0"
-        }`}
-        muted
-        autoPlay
-        loop
-        playsInline
-        onPlaying={() => setVideoPlaying(true)}
-        onError={() => setVideoPlaying(false)}
-      />
+      {videoSrc && (
+        <video
+          ref={videoRef}
+          className={`absolute top-1/2 left-1/2 min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2 transition-opacity duration-700 ${
+            videoPlaying ? "opacity-95" : "opacity-0"
+          }`}
+          muted
+          autoPlay
+          loop
+          playsInline
+          onPlaying={() => setVideoPlaying(true)}
+          onError={() => setVideoPlaying(false)}
+        />
+      )}
       <div className={`absolute inset-0 ${overlayClassName}`} />
       {showBottomFade && (
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background/40 to-transparent" />
